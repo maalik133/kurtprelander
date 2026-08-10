@@ -124,11 +124,34 @@ Click here to <span>Get Started</span>
 
 <div class="arrow">↓</div>
 
-<a href="https://fashrwrds.claimnowfast.com/" class="continue-btn">
+<a
+id="continueBtn"
+href="https://fashrwrds.claimnowfast.com/"
+class="continue-btn"
+>
 CONTINUE
 </a>
 
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const params = new URLSearchParams(window.location.search);
+    const campid = params.get("campid");
+
+    const button = document.getElementById("continueBtn");
+
+    if (campid && button) {
+        const destination = new URL(button.href);
+
+        destination.searchParams.set("campid", campid);
+
+        button.href = destination.toString();
+    }
+
+});
+</script>
 
 </body>
 </html>
